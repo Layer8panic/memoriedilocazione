@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memorie di locazione · Allenamento</title>
+<meta name="description" content="Teoria, esercizi risolti e allenamento sulle locazioni di memoria: bus degli indirizzi, memoria totale, dimensione della locazione.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#teoria">Memorie <span>di locazione</span></a>
+    <nav class="tabs" aria-label="Sezioni">
+      <a href="#teoria" data-tab="teoria">Teoria</a>
+      <a href="#esercizi" data-tab="esercizi">Esercizi</a>
+      <a href="#allenati" data-tab="allenati">Allenati</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= TEORIA ================= -->
+<section id="v-teoria" class="view" hidden>
+  <div class="hero">
+    <h1>Locazioni di memoria, da zero</h1>
+    <p>Qui trovi tutto quello che serve per risolvere gli esercizi. Sono sette parti brevi, da A a G. Leggile in ordine: ognuna usa quella prima.</p>
+    <div class="row">
+      <a class="btn primary" href="#allenati">Vai ad allenarti</a>
+      <a class="btn" href="./dispensa.pdf" download>Scarica la dispensa PDF</a>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Indice teoria">
+    <a href="#t-a">A · Bit e byte</a><a href="#t-b">B · La cassettiera</a><a href="#t-c">C · Il bus</a>
+    <a href="#t-d">D · KB, MB, GB</a><a href="#t-e">E · La formula</a><a href="#t-f">F · Potenze</a><a href="#t-g">G · I 3 tipi</a>
+  </nav>
+
+  <article class="card sec" id="t-a">
+    <h2><b>A</b> Bit e byte</h2>
+    <p>Il <strong>bit</strong> è la cosa più piccola che un computer sa memorizzare. Vale solo <strong>0</strong> oppure <strong>1</strong>, come una lampadina spenta o accesa.</p>
+    <p>Un bit da solo dice poco, così i bit si mettono in gruppi. Un gruppo di 8 bit si chiama <strong>byte</strong>.</p>
+    <div class="key">1 byte = 8 bit. Da bit a byte si <strong>divide per 8</strong>, da byte a bit si <strong>moltiplica per 8</strong>.</div>
+    <div class="tbl"><table>
+      <thead><tr><th>bit</th><th>÷ 8</th><th>byte</th></tr></thead>
+      <tbody><tr><td>8 bit</td><td>8 ÷ 8</td><td>1 byte</td></tr><tr><td>16 bit</td><td>16 ÷ 8</td><td>2 byte</td></tr><tr><td>32 bit</td><td>32 ÷ 8</td><td>4 byte</td></tr><tr><td>64 bit</td><td>64 ÷ 8</td><td>8 byte</td></tr><tr><td>128 bit</td><td>128 ÷ 8</td><td>16 byte</td></tr></tbody>
+    </table></div>
+    <div class="warn"><strong>Occhio alla B.</strong> B maiuscola = byte, b minuscola = bit. Negli esercizi le memorie sono in MB, GB, KB, cioè in <strong>byte</strong>. Le locazioni invece sono date in <strong>bit</strong>. Per questo quasi sempre c'è il passo “trasformo i bit in byte”.</div>
+  </article>
+
+  <article class="card sec" id="t-b">
+    <h2><b>B</b> La memoria è una cassettiera</h2>
+    <p>Immagina la memoria centrale come una cassettiera enorme, con tantissimi cassetti tutti uguali.</p>
+    <ul>
+      <li>Ogni cassetto si chiama <strong>locazione di memoria</strong>. Dentro ci sono dei bit, e tutti i cassetti hanno la stessa grandezza. “Locazioni di 16 bit” vuol dire che <strong>ogni</strong> cassetto contiene 16 bit.</li>
+      <li>Ogni cassetto ha un numero sopra: 0, 1, 2, 3... È il suo <strong>indirizzo</strong>. Serve al processore per dire “voglio proprio quel cassetto”, come il numero civico di una casa.</li>
+      <li>Il contenuto di tutti i cassetti messi insieme è la <strong>memoria totale</strong> (o capacità complessiva, o memoria indirizzabile).</li>
+    </ul>
+    <div class="drawers" id="fig-drawers" aria-hidden="true"></div>
+  </article>
+
+  <article class="card sec" id="t-c">
+    <h2><b>C</b> Il bus degli indirizzi</h2>
+    <p>Il processore dice alla memoria quale cassetto vuole mandando il suo indirizzo lungo un fascio di fili: il <strong>bus degli indirizzi</strong>. Su ogni filo passa un bit, 0 oppure 1.</p>
+    <p>La “grandezza del bus” è semplicemente <strong>quanti fili ha</strong>, cioè di quanti bit è fatto un indirizzo.</p>
+    <div class="demo" id="bus-demo">
+      <div class="demo-head">
+        <strong>Provalo tu</strong>
+        <div class="seg" role="group" aria-label="Numero di fili">
+          <span>Fili:</span>
+          <button data-n="1">1</button><button data-n="2">2</button><button data-n="3" class="on">3</button><button data-n="4">4</button>
+        </div>
+      </div>
+      <p class="small">Tocca gli interruttori per cambiare i bit sui fili e guarda quale cassetto si accende.</p>
+      <div class="demo-body">
+        <div class="wires" id="wires"></div>
+        <div class="mini-drawers" id="mini-drawers"></div>
+      </div>
+      <p class="demo-out" id="demo-out"></p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Fili</th><th>Combinazioni</th><th>Quante</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="mono">0 · 1</td><td>2 = 2<sup>1</sup></td></tr>
+        <tr><td>2</td><td class="mono">00 · 01 · 10 · 11</td><td>4 = 2<sup>2</sup></td></tr>
+        <tr><td>3</td><td class="mono">000 · 001 · ... · 111</td><td>8 = 2<sup>3</sup></td></tr>
+        <tr><td>n</td><td>ogni filo in più raddoppia</td><td><strong>2<sup>n</sup></strong></td></tr>
+      </tbody>
+    </table></div>
+    <div class="ok">Con un bus di <strong>n</strong> bit si numerano <strong>2<sup>n</sup> cassetti</strong>. Al contrario: se i cassetti sono 2<sup>21</sup>, il bus è di <strong>21</strong> bit. L'esponente è il numero di fili.</div>
+    <div class="warn"><strong>Stessa cosa, parole diverse.</strong> “Bus degli indirizzi di 28 bit” e “indirizzi di 28 bit” dicono la stessa cosa: ogni indirizzo è lungo 28 bit, quindi il bus ha 28 fili.</div>
+  </article>
+
+  <article class="card sec" id="t-d">
+    <h2><b>D</b> KB, MB, GB e le potenze di 2</h2>
+    <p>I computer contano in binario, quindi le unità della memoria vanno a potenze di 2. Negli esercizi si usano così:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Unità</th><th>Byte</th><th>In numeri</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 KB</strong> kilobyte</td><td>2<sup>10</sup></td><td>1.024</td></tr>
+        <tr><td><strong>1 MB</strong> megabyte</td><td>2<sup>20</sup></td><td>1.048.576</td></tr>
+        <tr><td><strong>1 GB</strong> gigabyte</td><td>2<sup>30</sup></td><td>1.073.741.824</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Trucco: KB = 10, MB = 20, GB = 30. Si sale di 10 ogni volta.</p>
+    <p>2<sup>5</sup> vuol dire 2 moltiplicato per se stesso 5 volte: 2 × 2 × 2 × 2 × 2 = 32. Il numero piccolo in alto è l'<strong>esponente</strong>.</p>
+    <div class="pow" id="pow-table"></div>
+    <p>Esempio: <strong>4 MB</strong> = 4 × 2<sup>20</sup> byte. In tabella 4 = 2<sup>2</sup>, quindi 4 MB = 2<sup>2</sup> × 2<sup>20</sup> = 2<sup>22</sup> byte (l'ultimo passaggio è spiegato nella parte F).</p>
+  </article>
+
+  <article class="card sec" id="t-e">
+    <h2><b>E</b> L'unica formula che serve</h2>
+    <div class="key center"><strong>MEMORIA TOTALE = NUMERO DI CASSETTI × GRANDEZZA DI UN CASSETTO</strong></div>
+    <div class="eq">
+      <div class="eqb"><small>Numero di cassetti</small><b>2<sup>n</sup></b><small>n = bit del bus</small></div><i>×</i>
+      <div class="eqb"><small>Grandezza di un cassetto</small><b>? byte</b><small>la locazione</small></div><i>=</i>
+      <div class="eqb"><small>Memoria totale</small><b>? byte</b><small>tutta la memoria</small></div>
+    </div>
+    <p>Esempio con numeri piccoli: 8 cassetti da 2 byte fanno 8 × 2 = 16 byte. Se conosco due cose, trovo sempre la terza:</p>
+    <ul>
+      <li>manca la memoria totale: <strong>moltiplico</strong> cassetti × grandezza;</li>
+      <li>manca la grandezza di un cassetto: <strong>divido</strong> memoria ÷ cassetti;</li>
+      <li>mancano i cassetti (quindi il bus): <strong>divido</strong> memoria ÷ grandezza e leggo l'esponente.</li>
+    </ul>
+  </article>
+
+  <article class="card sec" id="t-f">
+    <h2><b>F</b> Due regole sulle potenze</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Operazione</th><th>Regola</th><th>Verifica</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Moltiplicare</strong></td><td>si <strong>sommano</strong> gli esponenti<br>2<sup>a</sup> × 2<sup>b</sup> = 2<sup>a+b</sup></td><td>2<sup>3</sup> × 2<sup>2</sup> = 2<sup>5</sup><br>8 × 4 = 32</td></tr>
+        <tr><td><strong>Dividere</strong></td><td>si <strong>sottraggono</strong> gli esponenti<br>2<sup>a</sup> ÷ 2<sup>b</sup> = 2<sup>a-b</sup></td><td>2<sup>5</sup> ÷ 2<sup>2</sup> = 2<sup>3</sup><br>32 ÷ 4 = 8</td></tr>
+      </tbody>
+    </table></div>
+    <p>Perché funziona? 2<sup>3</sup> sono tre 2 moltiplicati, 2<sup>2</sup> sono due 2. Messi insieme fanno cinque 2 in fila: 2<sup>5</sup>. Nella divisione i 2 si semplificano a coppie e ne restano 5 - 2 = 3.</p>
+    <p>Anche per <strong>tradurre in KB, MB, GB</strong> si usa questa regola: 2<sup>23</sup> byte = 2<sup>3</sup> × 2<sup>20</sup> byte = 8 × 1 MB = <strong>8 MB</strong>. Si stacca 10, 20 o 30 dall'esponente (parte D) e quello che resta dà il numero davanti.</p>
+  </article>
+
+  <article class="card sec" id="t-g">
+    <h2><b>G</b> I tre tipi di esercizio</h2>
+    <p>Ogni esercizio dà <strong>due</strong> delle tre cose della formula e chiede la terza. Basta leggere la domanda finale:</p>
+    <div class="types">
+      <div class="type t-a"><span class="tag">Tipo A</span><p>“Quanto è grande il <strong>bus degli indirizzi</strong>?”</p><small>Si cercano i bit del bus.</small></div>
+      <div class="type t-b"><span class="tag">Tipo B</span><p>“Quanta <strong>memoria</strong> riusciamo a indirizzare?” / “capacità complessiva”</p><small>Si cerca la memoria totale.</small></div>
+      <div class="type t-c"><span class="tag">Tipo C</span><p>“<strong>Dimensione di ogni locazione</strong>?” / “quanti bit contiene ogni locazione?”</p><small>Si cerca la grandezza di un cassetto.</small></div>
+    </div>
+    <div class="ok">
+      <strong>Il metodo, sempre uguale</strong>
+      <ol>
+        <li>Leggo la domanda e capisco il tipo.</li>
+        <li>Porto tutto in <strong>byte</strong> e scrivo tutto come <strong>potenza di 2</strong>.</li>
+        <li>Uso la formula: moltiplico o divido (cioè sommo o sottraggo gli esponenti).</li>
+        <li>Traduco il risultato nell'unità che chiede la traccia.</li>
+        <li>Controllo rifacendo il conto al contrario.</li>
+      </ol>
+    </div>
+    <a class="btn primary" href="#esercizi">Guarda gli esercizi risolti</a>
+  </article>
+</section>
+
+<!-- ================= ESERCIZI ================= -->
+<section id="v-esercizi" class="view" hidden>
+  <div class="hero">
+    <h1>I 15 esercizi risolti</h1>
+    <p>Tocca un esercizio per vedere la soluzione un passo alla volta. Prima di aprire il passo successivo, prova a pensarci tu.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filtra per tipo">
+    <button class="chip on" data-f="all">Tutti</button><button class="chip" data-f="A">Tipo A · bus</button><button class="chip" data-f="B">Tipo B · memoria</button><button class="chip" data-f="C">Tipo C · locazione</button>
+  </div>
+  <div id="ex-list" class="ex-list"></div>
+  <div id="ex-detail" hidden></div>
+</section>
+
+<!-- ================= ALLENATI ================= -->
+<section id="v-allenati" class="view" hidden>
+  <div class="hero">
+    <h1>Allenati</h1>
+    <p>Esercizi sempre nuovi, generati al momento con numeri diversi. Scegli il tipo e come vuoi lavorare.</p>
+  </div>
+  <div class="card setup">
+    <div class="field">
+      <span class="lbl">Tipo di esercizio</span>
+      <div class="filters" id="p-type">
+        <button class="chip on" data-v="mix">Misti</button><button class="chip" data-v="A">A · bus</button><button class="chip" data-v="B">B · memoria</button><button class="chip" data-v="C">C · locazione</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl">Modalità</span>
+      <div class="filters" id="p-mode">
+        <button class="chip on" data-v="guided">Guidata</button><button class="chip" data-v="free">Libera</button><button class="chip" data-v="challenge">Sfida da 10</button>
+      </div>
+      <p class="small" id="mode-help"></p>
+    </div>
+    <button class="btn primary wide" id="p-start">Nuovo esercizio</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div id="practice"></div>
+</section>
+
+</main>
+<footer class="wrap foot"><p>Memorie di locazione · <a href="https://layer8panic.github.io/">Layer8panic</a></p></footer>
+<script src="./app.js"></script>
+</body>
+</html>
