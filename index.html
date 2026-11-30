@@ -2,69 +2,77 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Memorie di locazione · Allenamento</title>
-<meta name="description" content="Percorso a passaggi, esercizi da svolgere passo passo e allenamento sulle locazioni di memoria.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3A5F">
+<title>Memorie di locazione · Esercizi</title>
+<meta name="description" content="Esercizi sulle locazioni di memoria da svolgere passo passo: bus degli indirizzi, capacità, dimensione della locazione.">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+<a class="skip" href="#main">Vai al contenuto</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#percorso">Memorie <span>di locazione</span></a>
+    <a class="brand" href="#esercizi">Memorie <span>di locazione</span></a>
     <nav class="tabs" aria-label="Sezioni">
-      <a href="#percorso" data-tab="percorso">Percorso</a>
-      <a href="#esercizi" data-tab="esercizi">Esercizi</a>
-      <a href="#allenati" data-tab="allenati">Allenati</a>
+      <a href="#esercizi" data-tab="esercizi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Esercizi</span></a>
+      <a href="#sfida" data-tab="sfida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Sfida</span></a>
+      <a href="#percorso" data-tab="percorso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/></svg><span>Percorso</span></a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main" class="wrap" tabindex="-1">
+
+<section id="v-esercizi" class="view" hidden>
+  <div class="home-hero">
+    <div>
+      <h1>Esercizi</h1>
+      <p>Li risolvi tu, un passo alla volta. I dati li cerchi nella traccia e li scrivi tu. Se ti blocchi per 30 secondi o sbagli 3 volte, ti mostro come si fa quel passo, e solo quello.</p>
+      <div class="row"><button class="btn primary big" id="continue"></button></div>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <p class="small" id="meter-txt"></p>
+    </div>
+    <div class="hero-anim" id="hero-anim" aria-hidden="true"></div>
+  </div>
+  <div class="card tip" id="tip-percorso" hidden>
+    <p><b>Parti da zero?</b> Fai prima il percorso: sette passaggi brevi con domande flash, poi torni qui.</p>
+    <a class="btn" href="#percorso">Vai al percorso</a>
+  </div>
+  <h2 class="sec-t">La scheda: 15 esercizi</h2>
+  <div class="filters" id="ex-filters" role="group" aria-label="Filtra per tipo">
+    <button class="chip on" data-f="all" aria-pressed="true">Tutti</button><button class="chip" data-f="A" aria-pressed="false">A · bus</button><button class="chip" data-f="B" aria-pressed="false">B · capacità</button><button class="chip" data-f="C" aria-pressed="false">C · locazione</button>
+  </div>
+  <div id="ex-list" class="ex-list"></div>
+  <h2 class="sec-t">Esercizi nuovi, con numeri sempre diversi</h2>
+  <div class="card gen">
+    <div class="filters" id="g-type" role="group" aria-label="Tipo di esercizio nuovo">
+      <button class="chip on" data-v="mix" aria-pressed="true">Misti</button><button class="chip" data-v="A" aria-pressed="false">A · bus</button><button class="chip" data-v="B" aria-pressed="false">B · capacità</button><button class="chip" data-v="C" aria-pressed="false">C · locazione</button>
+    </div>
+    <button class="btn primary" id="g-start">Fammi un esercizio nuovo</button>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section id="v-run" class="view" hidden></section>
+
+<section id="v-sfida" class="view" hidden>
+  <div class="hero"><h1>Sfida</h1><p>Qui non c'è guida: fai i conti sul foglio, come in verifica, e scrivi solo il risultato finale.</p></div>
+  <div class="modes">
+    <button class="mode card" id="m-free"><b>Allenamento libero</b><span>Un esercizio alla volta, senza limiti.</span></button>
+    <button class="mode card" id="m-ch"><b>Sfida da 10</b><span>Dieci esercizi di fila e il punteggio finale.</span></button>
+  </div>
+  <div class="filters" id="s-type" role="group" aria-label="Tipo di esercizio">
+    <button class="chip on" data-v="mix" aria-pressed="true">Misti</button><button class="chip" data-v="A" aria-pressed="false">A · bus</button><button class="chip" data-v="B" aria-pressed="false">B · capacità</button><button class="chip" data-v="C" aria-pressed="false">C · locazione</button>
+  </div>
+  <div id="practice"></div>
+</section>
 
 <section id="v-percorso" class="view" hidden>
-  <div class="hero">
-    <h1>Il percorso, un passaggio alla volta</h1>
-    <p>Sette passaggi brevi. Tra uno e l'altro c'è una domanda flash: rispondi per andare avanti.</p>
-    <div class="row"><a class="btn" href="./dispensa.pdf" download>Scarica la dispensa PDF</a></div>
-  </div>
+  <div class="hero"><h1>Il percorso</h1><p>Sette passaggi. Si parte con parole semplici e, passaggio dopo passaggio, si fissano i termini giusti. Tra un passaggio e l'altro c'è una domanda flash.</p></div>
   <nav class="jump" id="jump" aria-label="Vai al passaggio"></nav>
   <div class="progress"><i id="pbar"></i></div>
   <div id="screen"></div>
-</section>
-
-<section id="v-esercizi" class="view" hidden>
-  <div id="ex-home">
-    <div class="hero">
-      <h1>I 15 esercizi della scheda</h1>
-      <p>Li risolvi tu, un passo alla volta. Ogni passo ti chiede cosa fare e perché. Se ti blocchi chiedi un aiuto: prima ti do un suggerimento, poi, se serve, ti mostro il passo.</p>
-    </div>
-    <div class="filters" id="ex-filters" role="group" aria-label="Filtra per tipo">
-      <button class="chip on" data-f="all">Tutti</button><button class="chip" data-f="A">Tipo A · bus</button><button class="chip" data-f="B">Tipo B · memoria</button><button class="chip" data-f="C">Tipo C · locazione</button>
-    </div>
-    <div id="ex-list" class="ex-list"></div>
-  </div>
-  <div id="ex-detail" hidden></div>
-</section>
-
-<section id="v-allenati" class="view" hidden>
-  <div class="hero">
-    <h1>Allenati</h1>
-    <p>Esercizi sempre nuovi, con numeri diversi ogni volta. Quando la modalità guidata ti viene facile, passa alla libera: è come in verifica.</p>
-  </div>
-  <div class="card setup">
-    <span class="lbl">Tipo di esercizio</span>
-    <div class="filters" id="p-type">
-      <button class="chip on" data-v="mix">Misti</button><button class="chip" data-v="A">A · bus</button><button class="chip" data-v="B">B · memoria</button><button class="chip" data-v="C">C · locazione</button>
-    </div>
-    <span class="lbl">Modalità</span>
-    <div class="filters" id="p-mode">
-      <button class="chip on" data-v="guided">Guidata</button><button class="chip" data-v="free">Libera</button><button class="chip" data-v="challenge">Sfida da 10</button>
-    </div>
-    <p class="small" id="mode-help"></p>
-    <button class="btn primary wide" id="p-start">Nuovo esercizio</button>
-  </div>
-  <div class="stats" id="stats"></div>
-  <div id="practice"></div>
+  <details class="card gloss"><summary>Le parole che conosci <span id="gl-n"></span></summary><div id="gloss"></div></details>
 </section>
 
 </main>

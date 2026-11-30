@@ -35,9 +35,9 @@ const A = {
     let bl = "";
     for (let j = 0; j < N; j++) { const r = j < 2 ? 1 : Math.floor(Math.log2(j)) + 1; bl += `<i class="cell" ${d(r * .8)}></i>`; }
     let cp = "";
-    for (let r = 1; r <= R; r++) cp += `<span class="pop" ${d(r * .8)}>${r} fil${r > 1 ? "i" : "o"} → ${2 ** r}</span>`;
-    if (n > R) cp += `<span class="pop hl" ${d((R + 1) * .8)}>... ${n} fili → ${sp(n)}</span>`;
-    return fig(`<div class="cells">${bl}</div><div class="caps">${cp}</div>`, "Ogni filo in più raddoppia i cassetti che si possono numerare.");
+    for (let r = 1; r <= R; r++) cp += `<span class="pop" ${d(r * .8)}>${r} bit → ${2 ** r}</span>`;
+    if (n > R) cp += `<span class="pop hl" ${d((R + 1) * .8)}>... ${n} bit → ${sp(n)}</span>`;
+    return fig(`<div class="cells">${bl}</div><div class="caps">${cp}</div>`, "Ogni bit in più nel bus raddoppia le locazioni che si possono indirizzare.");
   },
   // i fili del bus che si stendono
   wires(n) {
@@ -53,7 +53,7 @@ const A = {
       u === 0 && !solved ? ["2<sup>?</sup>", "bus da ? bit"] : [sp(e.addr), `bus da ${e.addr} bit`],
       u === 1 && !solved ? ["?", "da trovare"] : [`${e.locB} byte`, `${e.locBits} bit`],
       u === 2 && !solved ? ["?", "da trovare"] : [`${e.mem.val} ${e.mem.unit}`, `= ${sp(e.me)} byte`]];
-    const lab = ["Numero di cassetti", "Grandezza di un cassetto", "Memoria totale"];
+    const lab = ["Numero di locazioni", "Dimensione di una locazione", "Capacità della memoria"];
     const box = i => `<div class="eqb pop ${i === u ? (solved ? "sol" : "unk") : ""}" ${d(i === u && solved ? 1.4 : i * .35)}><small>${lab[i]}</small><b>${v[i][0]}</b><small>${v[i][1]}</small></div>`;
     return fig(`<div class="eq">${box(0)}<i class="pop" ${d(.2)}>×</i>${box(1)}<i class="pop" ${d(.55)}>=</i>${box(2)}</div>`,
       solved ? "Il quadro completo: in verde quello che hai trovato." : "In arancione quello che manca.");
@@ -75,7 +75,7 @@ const A = {
     }).join("");
     const drs = Array.from({ length: N }, (_, i) => `<div class="md cyc-hl" style="--d:${(i * T).toFixed(2)}s;--T:${N * T}s"><b>${i}</b>${i.toString(2).padStart(n, "0")}</div>`).join("");
     return fig(`<div class="busanim"><span class="cpu">CPU</span><div class="wires3">${wires}</div><div class="mds">${drs}</div></div>`,
-      "Il processore manda gli indirizzi 000, 001, 010... uno dopo l'altro: si accende il cassetto chiamato.");
+      "Il processore manda gli indirizzi 000, 001, 010... uno dopo l'altro: si accende la locazione con quell'indirizzo.");
   },
   bars() {
     let h = "";
@@ -88,8 +88,8 @@ const A = {
     for (let i = 0; i < 8; i++) dr += `<div class="mini" ${d(i * .2)}><i class="sq" ${d(i * .2 + .1)}></i><i class="sq" ${d(i * .2 + .2)}></i></div>`;
     let tot = "";
     for (let i = 0; i < 16; i++) tot += `<i class="sq g" ${d(2.2 + i * .1)}></i>`;
-    return fig(`<div class="minis">${dr}</div><p class="pop" ${d(1.9)}>8 cassetti × 2 byte ciascuno...</p><div class="tot">${tot}</div><p class="pop res" ${d(4)}>= <b>16 byte</b> di memoria totale</p>`,
-      "Ogni quadratino è un byte. Messi tutti in fila danno la memoria totale.");
+    return fig(`<div class="minis">${dr}</div><p class="pop" ${d(1.9)}>8 locazioni × 2 byte ciascuna...</p><div class="tot">${tot}</div><p class="pop res" ${d(4)}>= <b>16 byte</b>: è la capacità</p>`,
+      "Ogni quadratino è un byte. Messi tutti in fila danno la capacità della memoria.");
   },
   powers() {
     const c = (cls, t) => `<i class="tw ${cls}" ${d(t)}>2</i>`;
@@ -102,11 +102,42 @@ const A = {
       "Moltiplicando, i 2 si mettono in fila. Dividendo, si cancellano a coppie.");
   },
   types() {
-    const T = "6s", lab = ["Numero di cassetti", "Grandezza di un cassetto", "Memoria totale"];
+    const T = "6s", lab = ["Numero di locazioni", "Dimensione di una locazione", "Capacità della memoria"];
     const order = [0, 1, 2]; // box: 0 = tipo A, 1 = tipo C, 2 = tipo B
     const box = i => `<div class="eqb"><small>${lab[i]}</small><b class="cyc-q" style="--d:${i * 2}s;--T:${T}">?</b><small>&nbsp;</small></div>`;
-    const caps = ["Tipo A: manca il bus (cioè i cassetti)", "Tipo C: manca la grandezza di un cassetto", "Tipo B: manca la memoria totale"];
+    const caps = ["Tipo A: manca il numero di locazioni, cioè il bus", "Tipo C: manca la dimensione di una locazione", "Tipo B: manca la capacità"];
     return fig(`<div class="eq">${box(0)}<i>×</i>${box(1)}<i>=</i>${box(2)}</div><div class="cycwrap">${order.map(i => `<p class="cyc res" style="--d:${i * 2}s;--T:${T}">${caps[i]}</p>`).join("")}</div>`,
       "Il punto interrogativo si sposta: ogni tipo di esercizio nasconde una casella diversa.");
   },
 };
+
+Object.assign(A, {
+  // lampadine accese/spente = bit
+  lamps() {
+    const v = [0, 1, 0, 0, 1, 1, 0, 1];
+    const l = v.map((b, i) => `<span class="lamp${b ? " on" : ""}" ${d(.3 + i * .25)}><i></i><b>${b}</b></span>`).join("");
+    return fig(`<div class="lamps">${l}</div><div class="brace pop" ${d(2.6)}><span>8 bit = 1 byte</span></div>`,
+      "Ogni lampadina è un bit: spenta 0, accesa 1. Otto lampadine insieme fanno un byte.");
+  },
+  // il processore chiede un indirizzo e il cassetto si apre
+  address() {
+    const rows = [0, 1, 2, 3, 4, 5].map(i => `<div class="dr${i === 3 ? " open" : ""}" ${d(i * .2)}><span class="addr">${i}</span><div class="box">${"01101001".split("").map(c => `<span class="bit">${c}</span>`).join("")}</div>${i === 3 ? `<span class="ask-chip" ${d(1.4)}>← il processore chiede l'indirizzo 3</span>` : ""}</div>`).join("");
+    return fig(`<div class="drs">${rows}</div>`, "Il processore chiama una locazione col suo indirizzo, e quella si apre.");
+  },
+  // tre versioni della formula
+  formula3() {
+    const rows = [
+      ["capacità", "locazioni × dimensione"], ["dimensione", "capacità ÷ locazioni"], ["locazioni", "capacità ÷ dimensione"]]
+      .map(([x, y], k) => `<div class="frow" ${d(.3 + k * 1.1)}><span class="u">${x}</span><i>=</i><span>${y}</span></div>`).join("");
+    return fig(`<div class="frows">${rows}</div>`, "Una sola formula, girata in tre modi: in arancione quello che cerchi.");
+  },
+  // checklist che si spunta
+  method(items) {
+    return fig(`<ol class="mlist">${items.map((t, i) => `<li ${d(.4 + i * .8)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>${t}</li>`).join("")}</ol>`, "Il metodo, un punto alla volta.");
+  },
+  // raddoppi fino a un numero (es. 1 → 2 → 4 → 8)
+  doublesTo(n) {
+    const it = []; for (let i = 0, v = 1; v <= n; i++, v *= 2) it.push(`${sp(i)} = ${v}`);
+    return A.chain(it, "Si parte da 1 e si raddoppia: il numero di raddoppi è l'esponente.");
+  },
+});
