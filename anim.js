@@ -141,3 +141,28 @@ Object.assign(A, {
     return A.chain(it, "Si parte da 1 e si raddoppia: il numero di raddoppi è l'esponente.");
   },
 });
+
+Object.assign(A, {
+  // B maiuscola e b minuscola
+  bB() {
+    return fig(`<div class="bb"><div class="bbrow" ${d(.2)}><span class="chipx">4 M<b class="hl-b">B</b></span><span class="arr">→</span><span class="ck last">B maiuscola = <b>byte</b></span></div>
+      <div class="bbrow" ${d(1.4)}><span class="chipx">4 M<b class="hl-b sm">b</b></span><span class="arr">→</span><span class="ck">b minuscola = <b>bit</b></span></div>
+      <p class="pop res" ${d(2.6)}>Le memorie si misurano in <b>byte</b>.</p></div>`, "Una lettera cambia tutto: 8 volte di differenza.");
+  },
+  // una locazione ingrandita
+  zoom(nb = 16) {
+    const bits = Array.from({ length: nb }, (_, i) => `<i class="b" ${d(.6 + i * .08)}>${rb()}</i>`).join("");
+    return fig(`<div class="zoom"><div class="dr" ${d(0)}><span class="addr">5</span><div class="box zbox">${bits}</div></div>
+      <p class="pop res" ${d(.8 + nb * .08)}>dimensione della locazione: <b>${nb} bit</b></p></div>`, "Ogni locazione contiene sempre lo stesso numero di bit.");
+  },
+  // la trappola: bit del bus non sono le locazioni
+  trap() {
+    return fig(`<div class="chain"><span class="ck" ${d(.2)}>bus di 4 bit</span><span class="arr" ${d(.9)}>→</span><span class="ck wrongck" ${d(1.1)}>4 locazioni</span></div>
+      <div class="chain" style="margin-top:12px"><span class="ck" ${d(2.4)}>bus di 4 bit</span><span class="arr" ${d(2.9)}>→</span><span class="ck" ${d(3.1)}>${sp(4)}</span><span class="arr" ${d(3.6)}>→</span><span class="ck last" ${d(3.8)}><b>16 locazioni</b></span></div>`,
+      "Il numero di locazioni è 2 elevato ai bit del bus.");
+  },
+  // dal nome informale al termine corretto
+  words(pairs) {
+    return fig(`<div class="wpairs">${pairs.map(([a, b], i) => `<div class="wp" ${d(.3 + i * 1)}><span class="inf-w">${a}</span><span class="arr">→</span><b class="term">${b}</b></div>`).join("")}</div>`, "Da qui in avanti si usano i nomi corretti.");
+  },
+});

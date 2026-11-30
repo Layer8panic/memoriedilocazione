@@ -3,80 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F3A5F">
-<title>Memorie di locazione · Esercizi</title>
-<meta name="description" content="Esercizi sulle locazioni di memoria da svolgere passo passo: bus degli indirizzi, capacità, dimensione della locazione.">
+<meta name="theme-color" content="#14263F">
+<title>Memorie di locazione</title>
+<meta name="description" content="Corso ed esercizi sulle locazioni di memoria: bus degli indirizzi, capacità, dimensione della locazione.">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#esercizi">Memorie <span>di locazione</span></a>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#corso" aria-label="Memorie di locazione, inizio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M11 6h2M11 12h2M11 18h2"/></svg>
+      <span>Memorie di locazione</span>
+    </a>
     <nav class="tabs" aria-label="Sezioni">
-      <a href="#esercizi" data-tab="esercizi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Esercizi</span></a>
+      <a href="#corso" data-tab="corso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/></svg><span>Corso</span></a>
+      <a href="#esercizi" data-tab="esercizi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>Esercizi</span></a>
       <a href="#sfida" data-tab="sfida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Sfida</span></a>
-      <a href="#percorso" data-tab="percorso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/></svg><span>Percorso</span></a>
     </nav>
-  </div>
-</header>
+    <button class="icon-btn" id="open-gloss" aria-label="Glossario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6C10 4.5 7 4 4 4.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14C17 4 14 4.5 12 6z"/></svg><span>Glossario</span></button>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="v-corso" class="view" hidden></section>
+    <section id="v-esercizi" class="view" hidden></section>
+    <section id="v-run" class="view" hidden></section>
+    <section id="v-sfida" class="view" hidden></section>
+  </main>
+</div>
 
-<main id="main" class="wrap" tabindex="-1">
+<dialog id="gloss" aria-labelledby="gloss-t">
+  <div class="dlg-head"><h2 id="gloss-t">Glossario</h2><button class="icon-btn close" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dlg-body" id="gloss-body"></div>
+</dialog>
+<dialog id="example" aria-labelledby="ex-t">
+  <div class="dlg-head"><h2 id="ex-t">Un esempio simile</h2><button class="icon-btn close" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dlg-body" id="ex-body"></div>
+  <div class="dlg-foot"><button class="btn primary aura" data-close>Ho capito, ci riprovo</button></div>
+</dialog>
 
-<section id="v-esercizi" class="view" hidden>
-  <div class="home-hero">
-    <div>
-      <h1>Esercizi</h1>
-      <p>Li risolvi tu, un passo alla volta. I dati li cerchi nella traccia e li scrivi tu. Se ti blocchi per 30 secondi o sbagli 3 volte, ti mostro come si fa quel passo, e solo quello.</p>
-      <div class="row"><button class="btn primary big" id="continue"></button></div>
-      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
-      <p class="small" id="meter-txt"></p>
-    </div>
-    <div class="hero-anim" id="hero-anim" aria-hidden="true"></div>
-  </div>
-  <div class="card tip" id="tip-percorso" hidden>
-    <p><b>Parti da zero?</b> Fai prima il percorso: sette passaggi brevi con domande flash, poi torni qui.</p>
-    <a class="btn" href="#percorso">Vai al percorso</a>
-  </div>
-  <h2 class="sec-t">La scheda: 15 esercizi</h2>
-  <div class="filters" id="ex-filters" role="group" aria-label="Filtra per tipo">
-    <button class="chip on" data-f="all" aria-pressed="true">Tutti</button><button class="chip" data-f="A" aria-pressed="false">A · bus</button><button class="chip" data-f="B" aria-pressed="false">B · capacità</button><button class="chip" data-f="C" aria-pressed="false">C · locazione</button>
-  </div>
-  <div id="ex-list" class="ex-list"></div>
-  <h2 class="sec-t">Esercizi nuovi, con numeri sempre diversi</h2>
-  <div class="card gen">
-    <div class="filters" id="g-type" role="group" aria-label="Tipo di esercizio nuovo">
-      <button class="chip on" data-v="mix" aria-pressed="true">Misti</button><button class="chip" data-v="A" aria-pressed="false">A · bus</button><button class="chip" data-v="B" aria-pressed="false">B · capacità</button><button class="chip" data-v="C" aria-pressed="false">C · locazione</button>
-    </div>
-    <button class="btn primary" id="g-start">Fammi un esercizio nuovo</button>
-    <div class="stats" id="stats"></div>
-  </div>
-</section>
-
-<section id="v-run" class="view" hidden></section>
-
-<section id="v-sfida" class="view" hidden>
-  <div class="hero"><h1>Sfida</h1><p>Qui non c'è guida: fai i conti sul foglio, come in verifica, e scrivi solo il risultato finale.</p></div>
-  <div class="modes">
-    <button class="mode card" id="m-free"><b>Allenamento libero</b><span>Un esercizio alla volta, senza limiti.</span></button>
-    <button class="mode card" id="m-ch"><b>Sfida da 10</b><span>Dieci esercizi di fila e il punteggio finale.</span></button>
-  </div>
-  <div class="filters" id="s-type" role="group" aria-label="Tipo di esercizio">
-    <button class="chip on" data-v="mix" aria-pressed="true">Misti</button><button class="chip" data-v="A" aria-pressed="false">A · bus</button><button class="chip" data-v="B" aria-pressed="false">B · capacità</button><button class="chip" data-v="C" aria-pressed="false">C · locazione</button>
-  </div>
-  <div id="practice"></div>
-</section>
-
-<section id="v-percorso" class="view" hidden>
-  <div class="hero"><h1>Il percorso</h1><p>Sette passaggi. Si parte con parole semplici e, passaggio dopo passaggio, si fissano i termini giusti. Tra un passaggio e l'altro c'è una domanda flash.</p></div>
-  <nav class="jump" id="jump" aria-label="Vai al passaggio"></nav>
-  <div class="progress"><i id="pbar"></i></div>
-  <div id="screen"></div>
-  <details class="card gloss"><summary>Le parole che conosci <span id="gl-n"></span></summary><div id="gloss"></div></details>
-</section>
-
-</main>
-<footer class="wrap foot"><p>Memorie di locazione · <a href="https://layer8panic.github.io/">Layer8panic</a></p></footer>
 <script src="./anim.js"></script>
 <script src="./app.js"></script>
 </body>
